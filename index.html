@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Ledger — Expense Dashboard</title>
+<meta name="description" content="A month-wise and year-wise personal expense tracking dashboard.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">₹</div>
+      <div>
+        <h1>Budget Ledger</h1>
+        <p>Personal expense tracker · <span id="dataSpan"></span></p>
+      </div>
+    </div>
+    <div class="year-toggle" id="yearToggle"></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-figure">
+      <div class="label">Total tracked spend</div>
+      <div class="amount" id="heroAmount"></div>
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="v" id="statAvg">—</div><div class="k">Avg / month</div></div>
+      <div class="hero-stat"><div class="v" id="statTx">—</div><div class="k">Transactions</div></div>
+      <div class="hero-stat"><div class="v" id="statDays">—</div><div class="k">Days with spend</div></div>
+    </div>
+  </section>
+
+  <div class="stub"><div class="notches"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+  <nav class="month-rail" id="monthRail"></nav>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Monthly trend</h2>
+      <p class="sub">Total spend per tracked month · click a bar to drill in</p>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>By category</h2>
+      <p class="sub">Where the selected period's money went</p>
+      <div class="chart-box"><canvas id="catChart"></canvas></div>
+      <div class="leg-list" id="catLegend"></div>
+    </div>
+  </div>
+
+  <div class="subgrid">
+    <div class="panel">
+      <h2>By bank / account</h2>
+      <p class="sub">Top payment sources for the selected period</p>
+      <div class="chart-box tall"><canvas id="bankChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Top line items</h2>
+      <p class="sub">Highest-spend detail labels in the selected period</p>
+      <div class="leg-list" id="topDetails" style="margin-top:20px;"></div>
+    </div>
+  </div>
+
+  <div class="table-panel">
+    <div class="table-head">
+      <h2>Transactions</h2>
+      <div class="controls">
+        <input type="text" id="searchBox" placeholder="Search detail, category, bank…">
+        <select id="catFilter"></select>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Detail</th><th>Category</th><th>Bank</th><th style="text-align:right;">Amount</th></tr>
+      </thead>
+      <tbody id="txBody"></tbody>
+    </table>
+    <div class="pager">
+      <span id="pagerInfo"></span>
+      <div class="pbtns">
+        <button id="pagePrev">← Prev</button>
+        <span id="pageLabel"></span>
+        <button id="pageNext">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Built from your monthly ledger sheets · <span id="footYear"></span> · <a href="https://github.com" target="_blank" rel="noopener">Hosted on GitHub Pages</a>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
